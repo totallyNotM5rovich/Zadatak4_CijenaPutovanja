@@ -32,7 +32,12 @@ public class Main {
 
         System.out.println("Odaberite odrediste upisivanjem imena ili pocetnog slova odredista.\r\nPonudjena odredista su:\r\nMars\r\nJupiter\r\nSaturn");
         String odredisteUserInput = scanner.nextLine();
-        char odrediste = odredisteUserInput.trim().toUpperCase().charAt(0);
+        char odrediste;
+        if (!odredisteUserInput.isEmpty()) {
+            odrediste = odredisteUserInput.trim().toUpperCase().charAt(0);
+        } else {
+            odrediste = 'X';
+        }
 
 
         int osnovnaCijena;
@@ -57,8 +62,13 @@ public class Main {
 
             System.out.println("Navedite steceni status vjernosti (ukoliko ga posjedujete) upisivanjem imena statusa ili pocetnog slova:\r\nGold\r\nSilver");
             String statusUserInput = scanner.nextLine();
-            char statusChar = statusUserInput.trim().toUpperCase().charAt(0);
-            char status = (statusChar == 'G' || statusChar == 'S') ? statusChar : 'N';
+            char status;
+            if (!statusUserInput.isEmpty()) {
+                char statusChar = statusUserInput.trim().toUpperCase().charAt(0);
+                status = (statusChar == 'G' || statusChar == 'S') ? statusChar : 'N';
+            } else {
+                status = 'N';
+            }
 
 
             int i = 0;
