@@ -57,7 +57,8 @@ public class Main {
 
             System.out.println("Navedite steceni status vjernosti (ukoliko ga posjedujete) upisivanjem imena statusa ili pocetnog slova:\r\nGold\r\nSilver");
             String statusUserInput = scanner.nextLine();
-            char status = (statusUserInput.trim().toUpperCase().charAt(0) == 'G' || statusUserInput.trim().toUpperCase().charAt(0) == 'S') ? statusUserInput.trim().toUpperCase().charAt(0) : 'N';
+            char statusChar = statusUserInput.trim().toUpperCase().charAt(0);
+            char status = (statusChar == 'G' || statusChar == 'S') ? statusChar : 'N';
 
 
             int i = 0;
@@ -70,7 +71,7 @@ public class Main {
             } while (dob < 0);
 
 
-            double konacnaCijena = (double)osnovnaCijena;
+            double konacnaCijena = osnovnaCijena;
             if (status == 'G') {
                 konacnaCijena *= 0.85;
             } else if (status == 'S') {
