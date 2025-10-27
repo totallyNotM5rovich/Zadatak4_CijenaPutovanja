@@ -62,7 +62,7 @@ public class Main {
             }
 
             double ukupanPopust = osnovnaCijena - konacnaCijena;
-            System.out.println("Osnovna cijena putovanja je: " + osnovnaCijena + "€.\r\n Na temelju svojeg statusa vjernosti i dobi ostvarili ste ukupan popust od: " + ukupanPopust + "€.\r\n Konacna cijena Vaseg putovanja iznosi: " + konacnaCijena + "€.");
+            System.out.println("Osnovna cijena putovanja je: " + osnovnaCijena + "€.\r\nNa temelju svojeg statusa vjernosti i dobi ostvarili ste ukupan popust od: " + ukupanPopust + "€.\r\nKonacna cijena Vaseg putovanja iznosi: " + konacnaCijena + "€.");
         }
     }
 }
