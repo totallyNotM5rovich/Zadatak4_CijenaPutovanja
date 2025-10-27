@@ -24,11 +24,16 @@ Cilj ovog programa je izračunati simuliranu cijenu jednosmjernog putovanja na o
 5.	Ispis rezultata: Ispišite početnu osnovnuCijenu, ukupan iznos ušteđen popustima i konačnu izračunatu cijenu putovanja.
  */
 
+import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args) {
-        char odrediste = 'J';
-        char status = 'G';
-        int dob = 29;
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.println("Odaberite odrediste upisivanjem imena ili pocetnog slova odredista.\r\nPonudjena odredista su:\r\nMars\r\nJupiter\r\nSaturn");
+        String odredisteUserInput = scanner.nextLine();
+        char odrediste = odredisteUserInput.trim().toUpperCase().charAt(0);
+
 
         int osnovnaCijena;
         switch (odrediste) {
@@ -48,6 +53,23 @@ public class Main {
 
 
         if (osnovnaCijena != 0) {
+
+
+            System.out.println("Navedite steceni status vjernosti (ukoliko ga posjedujete) upisivanjem imena statusa ili pocetnog slova:\r\nGold\r\nSilver");
+            String statusUserInput = scanner.nextLine();
+            char status = (statusUserInput.trim().toUpperCase().charAt(0) == 'G' || statusUserInput.trim().toUpperCase().charAt(0) == 'S') ? statusUserInput.trim().toUpperCase().charAt(0) : 'N';
+
+
+            int i = 0;
+            int dob;
+            do {
+                String pitanje = (i == 0) ? "Unesite svoju starosnu dob:" : "Neispravan unos! Unesite ispravanu starosnu dob:";
+                System.out.println(pitanje);
+                dob = scanner.nextInt();
+                i++;
+            } while (dob < 0);
+
+
             double konacnaCijena = (double)osnovnaCijena;
             if (status == 'G') {
                 konacnaCijena *= 0.85;
